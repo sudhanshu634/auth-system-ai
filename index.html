@@ -1,0 +1,366 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+  <title>AI Access Control</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      width: 300px;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input:focus, select:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 5px rgba(102,126,234,0.5);
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #667eea;
+      border: none;
+      border-radius: 6px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #5a67d8;
+      transform: scale(1.05);
+    }
+
+    #result {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #444;
+    }
+  </style>
+
+</head>
+<body>
+
+<div class="container">
+
+  <h2>🔐 AI Login System</h2>
+
+  <input id="username" placeholder="Username">
+
+  <select id="location">
+    <option value="India">India</option>
+    <option value="Foreign">Foreign</option>
+  </select>
+
+  <select id="device">
+    <option value="known">Known Device</option>
+    <option value="unknown">Unknown Device</option>
+  </select>
+
+  <input id="failed" type="number" placeholder="Failed Attempts">
+
+  <button onclick="login()">Login</button>
+
+  <h3 id="result"></h3>
+
+</div>
+
+<script>async function login() {
+    const res = await fetch("/login", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            username: document.getElementById("username").value,
+            location: document.getElementById("location").value,
+            loginTime: new Date().getHours(),
+            device: document.getElementById("device").value,
+            failedAttempts: parseInt(document.getElementById("failed").value || 0)
+        })
+    });
+
+    const data = await res.json();
+
+    const resultEl = document.getElementById("result");
+
+    // Show result text
+    resultEl.innerText = "Decision: " + data.message + " | Risk: " + data.risk;
+
+    // 🔥 LOGIN FLOW
+    if (data.message === "ALLOW") {
+        
+        resultEl.style.color = "#003d2e";
+
+        // Redirect after 1 second
+        setTimeout(() => {
+            window.location.href = "/dashboard.html";
+        }, 1000);
+    }
+
+    else if (data.message === "OTP") {
+        
+        resultEl.style.color = "#5c3d00";
+
+        alert("OTP verification required (next step)");
+    }
+
+    else if (data.message === "BLOCK") {
+        
+        resultEl.style.color = "#4a0010";
+
+        alert("Access Blocked ❌");
+    }
+}
+if (data.message === "ALLOW") {
+
+    const userData = {
+        username: document.getElementById("username").value,
+        location: document.getElementById("location").value,
+        device: document.getElementById("device").value,
+        failedAttempts: parseInt(document.getElementById("failed").value || 0),
+        risk: data.risk,
+        decision: data.message
+    };
+
+    localStorage.setItem("userData", JSON.stringify(userData));
+
+    setTimeout(() => {
+        window.location.href = "/dashboard.html";
+    }, 1000);
+}
+</script>
+
+</body>
+</html> -->
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>AI Access Control</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .box {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      width: 300px;
+      text-align: center;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #667eea;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    #result {
+      margin-top: 10px;
+      font-weight: bold;
+      padding: 10px;
+      border-radius: 6px;
+    }
+
+    #username {
+      width: 275px;
+    }
+    #failed{
+      width: 275px;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <div class="box">
+
+    <h2>🔐 AI Login System</h2>
+
+    <input id="username" placeholder="Username">
+
+    <select id="location">
+      <option value="India">Country</option>
+      <option value="India">India</option>
+      <option value="Foreign">Foreign</option>
+    </select>
+
+    <select id="device">
+      <option value="known"> Device  </option>
+      <option value="known">Known Device  </option>
+      <option value="unknown">Unknown Device</option>
+    </select>
+
+    <input id="failed" type="number" placeholder="Failed Attempts">
+
+    <button onclick="login()">Login</button>
+
+    <div id="result"></div>
+
+  </div>
+ </div>
+
+<!-- ✅ ADD OTP POPUP HERE -->
+<div id="otpBox" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.5); justify-content:center; align-items:center;">
+
+  <div style="background:white; padding:20px; border-radius:10px; text-align:center; width:300px;">
+    <h3>🔐 Enter OTP</h3>
+    <input id="otpInput" placeholder="Enter OTP" style="width:100%; padding:10px;"><br><br>
+    <button onclick="verifyOTP()">Verify</button>
+  </div>
+
+
+   </div>
+
+
+  <script>
+    async function login() {
+
+      const res = await fetch("/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          username: document.getElementById("username").value,
+          location: document.getElementById("location").value,
+          loginTime: new Date().getHours(),
+          device: document.getElementById("device").value,
+          failedAttempts: parseInt(document.getElementById("failed").value || 0)
+        })
+      });
+
+      const data = await res.json();
+
+      const resultEl = document.getElementById("result");
+
+      resultEl.innerText = "Decision: " + data.message + " | Risk: " + data.risk;
+
+      // COLORS
+      if (data.message === "ALLOW") {
+        
+        resultEl.style.color = "#003d2e";
+
+        // SAVE DATA
+        const userData = {
+          username: document.getElementById("username").value,
+          location: document.getElementById("location").value,
+          device: document.getElementById("device").value,
+          failedAttempts: parseInt(document.getElementById("failed").value || 0),
+          risk: data.risk,
+          decision: data.message
+        };
+
+        localStorage.setItem("userData", JSON.stringify(userData));
+
+        // REDIRECT
+        setTimeout(() => {
+          window.location.href = "/dashboard.html";
+        }, 1000);
+      }
+
+      else if (data.message === "OTP") {
+
+  resultEl.style.background = "#ffd166";
+  resultEl.style.color = "#5c3d00";
+
+  // ✅ SHOW POPUP
+  document.getElementById("otpBox").style.display = "flex";
+
+  // save temp data
+  const userData = {
+    username: document.getElementById("username").value,
+    location: document.getElementById("location").value,
+    device: document.getElementById("device").value,
+    failedAttempts: parseInt(document.getElementById("failed").value || 0),
+    risk: data.risk,
+    decision: "OTP"
+  };
+
+  localStorage.setItem("tempUser", JSON.stringify(userData));
+}
+
+      else if (data.message === "BLOCK") {
+       
+        resultEl.style.color = "#4a0010";
+      }
+    }
+    function verifyOTP() {
+  const otp = document.getElementById("otpInput").value;
+
+  console.log("Entered OTP:", otp); // debug
+
+  if (otp === "1234") {
+
+    const user = JSON.parse(localStorage.getItem("tempUser"));
+
+    console.log("User data:", user); // debug
+
+    if (!user) {
+      alert("No user data found ❌");
+      return;
+    }
+
+    user.decision = "ALLOW";
+
+    localStorage.setItem("userData", JSON.stringify(user));
+    localStorage.removeItem("tempUser");
+
+    alert("OTP Verified ✅");
+
+    window.location.href = "/dashboard.html";
+
+  } else {
+    alert("Wrong OTP ❌");
+  }
+}
+  </script>
+
+</body>
+
+</html>
